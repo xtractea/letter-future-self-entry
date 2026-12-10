@@ -13,12 +13,15 @@ LETTER = (
     "and let the boring money stay boring."
 )
 
+OUTPUT_PATH = os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), "entry.txt")
+
 
 def main() -> None:
     text = LETTER.strip()
     assert 1 <= len(text) <= 500, f"letter is {len(text)} chars, must be 1-500"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    assert "\n" not in text, "letter must be a single block of text"
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(text)
 
 
